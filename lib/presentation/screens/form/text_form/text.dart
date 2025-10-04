@@ -1,81 +1,225 @@
 import 'package:flutter/material.dart';
 
-class TextForm extends StatefulWidget {
-  const TextForm({super.key});
+class FormCompletoScreen extends StatefulWidget {
+  const FormCompletoScreen({super.key});
 
   @override
-  State<TextForm> createState() => _TextFormState();
+  State<FormCompletoScreen> createState() => _FormCompletoScreenState();
 }
 
-class _TextFormState extends State<TextForm> {
-  final _formkey = GlobalKey<FormState>();
+class _FormCompletoScreenState extends State<FormCompletoScreen> {
   final TextEditingController _nameController = TextEditingController();
-  String? _musica;
-  bool _favorito =  false;
+  String _musica = "";
+  bool _favorito = false;
 
-  void send() {
-    print(_nameController.text);
-    print(_musica);
-  }
+  String _generoMusical = '';
+  bool _futbol = false;
+  bool _voleibol = false;
+  bool _basketball = false;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Container(
-        margin: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-        child: Form(
-          child: Column(
-            key: _formkey,
-            children: [
-              TextFormField(
-                controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: "digite su nombre soplamonda",
-                  icon: Icon(Icons.person),
+    return Scaffold(
+      backgroundColor: Colors.grey[100],
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Card(
+              elevation: 6,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              margin: const EdgeInsets.only(bottom: 20),
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      " Información personal",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _nameController,
+                      decoration: const InputDecoration(
+                        labelText: "Digite su nombre",
+                        prefixIcon: Icon(Icons.person),
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    DropdownButtonFormField<String>(
+                      decoration: const InputDecoration(
+                        labelText: "Seleccione su música favorita",
+                        prefixIcon: Icon(Icons.music_note),
+                        border: OutlineInputBorder(),
+                      ),
+                      items: const [
+                        DropdownMenuItem(value: "Rock", child: Text(" Rock")),
+                        DropdownMenuItem(
+                          value: "Vallenato",
+                          child: Text(" Vallenato"),
+                        ),
+                        DropdownMenuItem(
+                          value: "Carranga",
+                          child: Text(" Carranga"),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        setState(() {
+                          _musica = value ?? "";
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 20),
+                    SwitchListTile(
+                      value: _favorito,
+                      onChanged: (val) {
+                        setState(() {
+                          _favorito = val;
+                        });
+                      },
+                      title: const Text("¿Es tu música favorita?"),
+                      secondary: const Icon(Icons.favorite, color: Colors.red),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 10),
+            ),
 
-              DropdownButtonFormField<String>(
-                value: _musica,
-                items: [
-                  DropdownMenuItem(value: "Rock", 
-                  child: Text("Rock")),
-                  DropdownMenuItem(
-                    value: "Vallenato",
-                    child: Text("Vallenato"),
+            Card(
+              elevation: 6,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              margin: const EdgeInsets.only(bottom: 20),
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "Género musical preferido",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    RadioListTile(
+                      title: const Text("Carranga"),
+                      value: "Carranga",
+                      groupValue: _generoMusical,
+                      onChanged: (value) {
+                        setState(() {
+                          _generoMusical = value ?? "";
+                        });
+                      },
+                    ),
+                    RadioListTile(
+                      title: const Text("Vallenato"),
+                      value: "Vallenato",
+                      groupValue: _generoMusical,
+                      onChanged: (value) {
+                        setState(() {
+                          _generoMusical = value ?? "";
+                        });
+                      },
+                    ),
+                    RadioListTile(
+                      title: const Text("Rock"),
+                      value: "Rock",
+                      groupValue: _generoMusical,
+                      onChanged: (value) {
+                        setState(() {
+                          _generoMusical = value ?? "";
+                        });
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            Card(
+              elevation: 6,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              margin: const EdgeInsets.only(bottom: 20),
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      " Deportes que practicas",
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    CheckboxListTile(
+                      title: const Text(" Fúchibol"),
+                      value: _futbol,
+                      onChanged: (value) {
+                        setState(() {
+                          _futbol = value!;
+                        });
+                      },
+                    ),
+                    CheckboxListTile(
+                      title: const Text(" Voleibol"),
+                      value: _voleibol,
+                      onChanged: (value) {
+                        setState(() {
+                          _voleibol = value!;
+                        });
+                      },
+                    ),
+                    CheckboxListTile(
+                      title: const Text(" Basketball"),
+                      value: _basketball,
+                      onChanged: (value) {
+                        setState(() {
+                          _basketball = value!;
+                        });
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  DropdownMenuItem(value: "Carranga", 
-                  child: Text("Carranga")),
-                ],
-                decoration: InputDecoration(
-                  labelText: "decime tu musica careverga",
-                  icon: Icon(Icons.person),
                 ),
-                onChanged: (value) {
-                  setState(() {
-                    _musica = value;
-                  });
-                },
-              ),
-
-              const SizedBox(height: 10),
-              SwitchListTile(value: _favorito, onChanged: (val) => setState ((){
-                _favorito = val;
-              }) , title: const Text ("Favorito"),),
-
-
-              const SizedBox(height: 10),
-
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: send,
-                  child: const Text("Send"),
+                icon: const Icon(Icons.send, color: Colors.white),
+                label: const Text(
+                  "Enviar Formulario",
+                  style: TextStyle(fontSize: 18, color: Colors.white),
                 ),
+                onPressed: () {},
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
